@@ -1,0 +1,22 @@
+# Workflow de pruebas (alcance 1, completo).
+# Objetivo: que cada Pull Request corra las pruebas y quede en verde o en rojo.
+name: pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4           # trae el código del repositorio al runner
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruebas unitarias
+        run: node --test
